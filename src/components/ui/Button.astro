@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'outline';
+  class?: string;
+  external?: boolean;
+}
+
+const { href, variant = 'primary', class: className = '', external = true } = Astro.props;
+
+const variants = {
+  primary: 'bg-teal text-white hover:bg-teal-hover shadow-soft',
+  secondary: 'bg-whatsapp text-white hover:brightness-95',
+  outline: 'border border-border text-navy hover:border-teal hover:text-teal',
+};
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold transition',
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</a>

@@ -1,0 +1,51 @@
+---
+import '@/styles/globals.css';
+import { address, officePhones } from '@/content';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteUrl = import.meta.env.PUBLIC_SITE_URL;
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Store',
+      name: 'Aislinn Productos de Limpieza',
+      url: siteUrl,
+      telephone: `+52${officePhones[0]}`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.street,
+        addressLocality: 'Tlalnepantla de Baz',
+        addressRegion: 'Estado de México',
+        postalCode: '54030',
+        addressCountry: 'MX',
+      },
+    })} />
+  </head>
+  <body class="font-body antialiased">
+    <slot />
+  </body>
+</html>

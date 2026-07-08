@@ -1,0 +1,62 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { address, officePhones } from '@/content';
+import { whatsappUrl, mailtoUrl, email, telUrl, formattedPhone } from '@/lib/contact';
+
+const mapQuery = encodeURIComponent(address.full);
+---
+
+<section id="contacto" class="bg-surface-alt py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold text-navy sm:text-4xl">Contacto</h2>
+      <p class="mt-3 text-lg text-muted">
+        Escríbenos por WhatsApp para una respuesta rápida, o contáctanos por teléfono o correo.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-wrap gap-3">
+          <Button href={whatsappUrl('Hola, quisiera más información sobre sus productos.')} variant="secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2Zm5.8 14.14c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.13.08.72-.17 1.42Z"></path>
+            </svg>
+            WhatsApp
+          </Button>
+          <Button href={mailtoUrl('Información sobre productos')} variant="outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4">
+              <path d="M3 6h18v12H3V6Z" stroke-linejoin="round" />
+              <path d="m3 7 9 6 9-6" stroke-linejoin="round" />
+            </svg>
+            {email()}
+          </Button>
+        </div>
+
+        <div class="rounded-2xl border border-border bg-white p-6">
+          <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-navy">Llámanos</h3>
+          <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-muted">
+            {officePhones.map((phone) => (
+              <li><a href={telUrl(phone)} class="hover:text-teal-hover">{formattedPhone(phone)}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-border bg-white p-6">
+          <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-navy">Visítanos</h3>
+          <p class="mt-3 text-sm text-muted">{address.full}</p>
+        </div>
+      </div>
+
+      <div class="min-h-80 overflow-hidden rounded-2xl border border-border shadow-soft">
+        <iframe
+          title="Ubicación de Aislinn"
+          class="h-full min-h-80 w-full"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+const points = [
+  {
+    title: 'Más de 20 años de experiencia',
+    description: 'Fabricamos y distribuimos productos de limpieza en el Estado de México desde 1999.',
+  },
+  {
+    title: 'Mayoreo y menudeo',
+    description: 'Ya seas un negocio que compra por volumen o alguien que necesita solo un par de productos, te atendemos.',
+  },
+  {
+    title: 'Atención directa por WhatsApp',
+    description: 'Sin formularios ni catálogos complicados: nos escribes, te cotizamos y coordinamos tu pedido.',
+  },
+];
+---
+
+<section id="nosotros" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+  <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-navy sm:text-4xl">
+        Tu proveedor de productos de limpieza en el Estado de México
+      </h2>
+      <p class="mt-4 text-lg text-muted">
+        En Aislinn fabricamos y distribuimos productos químicos de limpieza e higiene para hogares, comercios e industria, con el respaldo de más de 20 años en el mercado.
+      </p>
+    </div>
+
+    <dl class="grid gap-6">
+      {points.map((p) => (
+        <div class="flex gap-4 rounded-2xl border border-border bg-white p-5 shadow-soft">
+          <div class="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal"></div>
+          <div>
+            <dt class="font-display text-base font-semibold text-navy">{p.title}</dt>
+            <dd class="mt-1 text-sm text-muted">{p.description}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

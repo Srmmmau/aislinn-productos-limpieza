@@ -1,0 +1,39 @@
+---
+import CategoryIcon from '@/components/ui/CategoryIcon.astro';
+import { categories } from '@/content';
+import { whatsappUrl } from '@/lib/contact';
+---
+
+<section id="productos" class="bg-surface-alt py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold text-navy sm:text-4xl">Nuestros productos</h2>
+      <p class="mt-3 text-lg text-muted">
+        Manejamos las siguientes líneas de producto. Pregúntanos por WhatsApp por precios, presentaciones y disponibilidad.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((c) => (
+        <a
+          href={whatsappUrl(`Hola, me interesa información sobre productos de ${c.name}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col rounded-2xl border border-border bg-white p-6 transition hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-soft"
+        >
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-light text-teal-hover">
+            <CategoryIcon icon={c.icon} class="h-5 w-5" />
+          </div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-navy">{c.name}</h3>
+          <p class="mt-1.5 text-sm text-muted">{c.description}</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-hover">
+            Preguntar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition group-hover:translate-x-0.5">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

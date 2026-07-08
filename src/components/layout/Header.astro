@@ -1,0 +1,77 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import { telUrl, formattedPhone } from '@/lib/contact';
+
+const links = [
+  { href: '#productos', label: 'Productos' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#sectores', label: 'Sectores' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="shrink-0">
+      <Logo class="h-10" />
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm font-medium text-muted transition hover:text-navy">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={telUrl()} class="hidden text-sm font-semibold text-navy sm:inline">
+        {formattedPhone()}
+      </a>
+      <a
+        href="#contacto"
+        class="hidden rounded-full bg-teal px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-teal-hover sm:inline-flex"
+      >
+        Contáctanos
+      </a>
+      <button
+        id="menu-toggle"
+        aria-label="Menú"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border lg:hidden"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5 text-navy">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-border px-4 py-3 lg:hidden">
+    {links.map((link) => (
+      <a href={link.href} class="rounded-md px-2 py-2 text-sm font-medium text-muted hover:bg-surface-alt hover:text-navy">
+        {link.label}
+      </a>
+    ))}
+    <a
+      href={telUrl()}
+      class="mt-1 rounded-md px-2 py-2 text-sm font-semibold text-navy"
+    >
+      {formattedPhone()}
+    </a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    menu?.classList.toggle('flex');
+  });
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+    })
+  );
+</script>

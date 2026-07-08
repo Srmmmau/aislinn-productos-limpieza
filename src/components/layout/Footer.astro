@@ -1,0 +1,39 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import { categories, address } from '@/content';
+import { telUrl, formattedPhone, mailtoUrl, email } from '@/lib/contact';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border bg-navy text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+    <div>
+      <Logo class="h-10" withTagline={false} variant="white" />
+      <p class="mt-2 font-display text-xs uppercase tracking-[0.18em] text-white/60">Productos de limpieza</p>
+      <p class="mt-4 max-w-xs text-sm text-white/70">
+        Más de 20 años surtiendo productos de limpieza e higiene para hogares, comercios e industria en el Estado de México y CDMX.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-white/80">Productos</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/70">
+        {categories.map((c) => <li>{c.name}</li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wide text-white/80">Contacto</h3>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        <li><a href={telUrl()} class="hover:text-white">{formattedPhone()}</a></li>
+        <li><a href={mailtoUrl()} class="hover:text-white">{email()}</a></li>
+        <li class="max-w-xs">{address.full}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6">
+    © {year} Aislinn Productos de Limpieza. Todos los derechos reservados.
+  </div>
+</footer>

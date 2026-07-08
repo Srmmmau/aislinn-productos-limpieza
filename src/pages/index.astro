@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsAppFloatingButton from '@/components/ui/WhatsAppFloatingButton.astro';
+import Hero from '@/components/sections/Hero.astro';
+import About from '@/components/sections/About.astro';
+import Products from '@/components/sections/Products.astro';
+import Sectors from '@/components/sections/Sectors.astro';
+import Contact from '@/components/sections/Contact.astro';
+---
+
+<BaseLayout
+  title="Aislinn | Productos de limpieza al mayoreo y menudeo"
+  description="Fabricantes y distribuidores de productos de limpieza en el Estado de México. Más de 20 años de experiencia. Cotiza por WhatsApp."
+>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Products />
+    <Sectors />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppFloatingButton message="Hola, quisiera más información sobre sus productos." label="Escríbenos por WhatsApp" />
+</BaseLayout>
